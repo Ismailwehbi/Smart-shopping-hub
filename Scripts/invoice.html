@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Shopping Hub Invoice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary: #2e8b57;
+      --accent: #ff6347;
+      --light: #f9f9f9;
+      --gray: #666;
+      --border: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: url('invoicee.webp') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--gray);
+      padding: 40px 20px;
+    }
+
+    .invoice-container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      color: var(--primary);
+      font-size: 2em;
+      margin-bottom: 5px;
+    }
+
+    .shop-info p {
+      margin: 2px 0;
+      color: #444;
+    }
+
+    .invoice-date {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 0.95em;
+      color: #444;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--light);
+      font-weight: 600;
+    }
+
+    td {
+      color: #333;
+    }
+
+    .total-line {
+      text-align: right;
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-top: 20px;
+      color: var(--primary);
+    }
+
+    .thank-you {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 1.1em;
+      color: var(--accent);
+    }
+
+    .download-btn {
+      display: inline-block;
+      margin-top: 30px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s;
+    }
+
+    .download-btn:hover {
+      background: #246e47;
+    }
+
+    @media screen and (max-width: 600px) {
+      .invoice-container {
+        padding: 20px;
+      }
+
+      .invoice-date {
+        text-align: left;
+        margin-top: 10px;
+      }
+
+      table {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="invoice-container" id="invoice-section">
+    <div class="header">
+      <h1>SuperMart</h1>
+      <div class="shop-info">
+        <p>1234 Market Street, Cityville</p>
+        <p>Phone: (123) 456-7890</p>
+        <p>Email: support@supermart.com</p>
+      </div>
+    </div>
+
+    <div class="invoice-date">
+      <p><strong>Invoice Date:</strong> <span id="invoice-date"></span></p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="invoice-items">
+        <!-- Items will be injected here -->
+      </tbody>
+    </table>
+
+    <div class="total-line">
+      Total: $<span id="total-amount">0.00</span>
+    </div>
+
+    <div class="thank-you">
+      🙏 Thank you for shopping with us! 🛒<br />
+      
+    </div>
+
+    <div style="text-align: center;">
+      <button class="download-btn" onclick="downloadInvoice()">Download Invoice PDF</button>
+    </div>
+  </div>
+
+  <script>
+    // Read from 'cart' key (corrected)
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function generateInvoice() {
+      const invoiceDate = new Date().toLocaleDateString();
+      document.getElementById('invoice-date').textContent = invoiceDate;
+
+      const table = document.getElementById('invoice-items');
+      let total = 0;
+
+      // Group items by name and sum quantities
+      const grouped = {};
+
+      cart.forEach(item => {
+        const itemName = item.item || item.name; // handles both 'item' and 'name'
+        if (grouped[itemName]) {
+          grouped[itemName].quantity += item.quantity;
+        } else {
+          grouped[itemName] = {
+            name: itemName,
+            price: item.price,
+            quantity: item.quantity
+          };
+        }
+      });
+
+      for (const name in grouped) {
+        const item = grouped[name];
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.quantity}</td>
+          <td>$${item.price.toFixed(2)}</td>
+          <td>$${itemTotal.toFixed(2)}</td>
+        `;
+        table.appendChild(row);
+      }
+
+      document.getElementById('total-amount').textContent = total.toFixed(2);
+    }
+
+    function downloadInvoice() {
+      const printContents = document.getElementById('invoice-section').innerHTML;
+      const originalContents = document.body.innerHTML;
+      document.body.innerHTML = printContents;
+      window.print();
+      document.body.innerHTML = originalContents;
+      location.reload(); // to bring page back after print
+    }
+
+    generateInvoice();
+  </script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grain Selection | All Types & Essentials</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('grain-background.avif') no-repeat center/cover fixed;
+            text-align: center;
+            padding: 20px;
+            margin-left: 220px;
+        }
+
+        .navbar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-align: center;
+            padding: 15px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-radius: 5px;
+            margin: 5px 0;
+            width: 100%;
+        }
+
+        .navbar a:hover {
+            background-color: rgba(243, 156, 18, 0.8);
+            color: #333;
+            transform: scale(1.1);
+        }
+
+        .navbar a.active {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .navbar a {
+                padding: 12px 15px;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        .hero {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .content {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 50px;
+            justify-content: center;
+        }
+
+        .section {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        .section h2 {
+            margin: 15px 0 10px;
+        }
+
+        .section p {
+            margin: 10px 0;
+        }
+
+        img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .category-title {
+            font-size: 28px;
+            color: white;
+            margin-top: 50px;
+            text-shadow: 1px 1px 2px black;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="draft1.html">Home</a>
+        <a href="vegtables.html">Vegetables</a>
+        <a href="fruits.html">Fruits</a>
+        <a href="canned.html">Canned Food</a>
+        <a href="bread.html">Bread</a>
+        <a href="oil.html">Oil</a>
+        <a href="meat.html">Meat</a>
+        <a href="chicken.html">Chicken</a>
+        <a href="grain.html" class="active">Grain</a>
+        <a href="cleaning.html">Cleaning</a>
+        <a href="fishes.html">Fishes</a>
+        <a href="cheese.html">Cheese</a>
+        <a href="snacks.html">Snacks</a>
+    </div>
+
+    <div class="hero">
+        <h1>All Types of Grain & Essentials</h1>
+    </div>
+
+    <h2 class="category-title">Grains</h2>
+    <div class="content">
+        <!-- Grains -->
+        <div class="section">
+            <img src="rice-white.jpg" alt="White Rice">
+            <h2>White Rice</h2>
+            <p>Long-grain polished rice, perfect for daily meals.</p>
+            <p class="price">$2.00 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="rice-basmati.jpg" alt="Basmati Rice">
+            <h2>Basmati Rice</h2>
+            <p>Fragrant and long-grain rice, ideal for biryanis.</p>
+            <p class="price">$3.50 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="rice-brown.jpg" alt="Brown Rice">
+            <h2>Brown Rice</h2>
+            <p>Whole grain, high in fiber and nutrients.</p>
+            <p class="price">$2.80 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="quinoa.jpg" alt="Quinoa">
+            <h2>Quinoa</h2>
+            <p>Protein-packed super grain, gluten-free.</p>
+            <p class="price">$4.50 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="bulgur.jpg" alt="Bulgur">
+            <h2>Bulgur Wheat</h2>
+            <p>Quick-cooking cracked wheat, perfect for tabbouleh.</p>
+            <p class="price">$2.20 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="couscous.jpg" alt="Couscous">
+            <h2>Couscous</h2>
+            <p>Steamed semolina granules, light and fluffy.</p>
+            <p class="price">$2.50 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="millet.jpg" alt="Millet">
+            <h2>Millet</h2>
+            <p>Ancient grain, gluten-free and rich in magnesium.</p>
+            <p class="price">$2.60 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="barley.jpg" alt="Barley">
+            <h2>Barley</h2>
+            <p>Nutty and chewy grain, perfect for soups and salads.</p>
+            <p class="price">$2.30 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="oats.jpg" alt="Oats">
+            <h2>Rolled Oats</h2>
+            <p>Great for porridge and baking, high in fiber.</p>
+            <p class="price">$3.00 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="steel-cut-oats.jpg" alt="Steel Cut Oats">
+            <h2>Steel-Cut Oats</h2>
+            <p>Less processed oats for a hearty texture.</p>
+            <p class="price">$3.20 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="cornmeal.jpg" alt="Cornmeal">
+            <h2>Cornmeal</h2>
+            <p>Finely ground corn for baking or polenta.</p>
+            <p class="price">$2.10 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="semolina.jpg" alt="Semolina">
+            <h2>Semolina</h2>
+            <p>Perfect for pasta, porridge, and desserts.</p>
+            <p class="price">$2.70 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="spelt.jpg" alt="Spelt">
+            <h2>Spelt</h2>
+            <p>Ancient wheat with nutty flavor and high protein.</p>
+            <p class="price">$4.00 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="sorghum.jpg" alt="Sorghum">
+            <h2>Sorghum</h2>
+            <p>Gluten-free and rich in antioxidants and iron.</p>
+            <p class="price">$2.90 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="teff.jpg" alt="Teff">
+            <h2>Teff</h2>
+            <p>Small grain rich in calcium and protein, great for injera.</p>
+            <p class="price">$5.00 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="rye.jpg" alt="Rye Berries">
+            <h2>Rye Berries</h2>
+            <p>Whole rye grains, hearty and nutritious.</p>
+            <p class="price">$3.30 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="farro.jpg" alt="Farro">
+            <h2>Farro</h2>
+            <p>Ancient wheat grain, nutty flavor and chewy texture.</p>
+            <p class="price">$3.80 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="amaranth.jpg" alt="Amaranth">
+            <h2>Amaranth</h2>
+            <p>Small, gluten-free grain packed with protein and fiber.</p>
+            <p class="price">$4.20 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="teff.jpg" alt="Teff">
+            <h2>Teff</h2>
+            <p>Great for bread and porridge, rich in iron and fiber.</p>
+            <p class="price">$5.10 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="wild-rice.jpg" alt="Wild Rice">
+            <h2>Wild Rice</h2>
+            <p>Nutty and chewy, often used in salads or as a side dish.</p>
+            <p class="price">$4.60 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="buckwheat.jpg" alt="Buckwheat">
+            <h2>Buckwheat</h2>
+            <p>Gluten-free, high in antioxidants and fiber.</p>
+            <p class="price">$3.00 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="kamut.jpg" alt="Kamut">
+            <h2>Kamut</h2>
+            <p>Ancient wheat with a rich, buttery flavor and high protein content.</p>
+            <p class="price">$4.50 per 1kg</p>
+        </div>
+
+        <div class="section">
+            <img src="triticale.jpg" alt="Triticale">
+            <h2>Triticale</h2>
+            <p>A hybrid of wheat and rye with a mild flavor.</p>
+            <p class="price">$3.50 per 1kg</p>
+        </div>
+    </div>
+
+    <script>
+        // Navbar active class toggle
+        const navLinks = document.querySelectorAll('.navbar a');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                navLinks.forEach(link => link.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

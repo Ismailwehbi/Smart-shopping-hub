@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Meat Selection: Beef, Lamb, Goat</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('meat-background.jpg') no-repeat center/cover fixed;
+            text-align: center;
+            padding: 20px;
+            margin-left: 220px;
+        }
+
+        .navbar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 180px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 10px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .navbar {
+            background-size: cover;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            width: 220px;
+            height: 100vh;
+            padding-top: 20px;
+            box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-align: center;
+            padding: 15px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-radius: 5px;
+            margin: 5px 0;
+            width: 100%;
+        }
+
+        .navbar a:hover {
+            background-color: rgba(243, 156, 18, 0.8);
+            color: #333;
+            transform: scale(1.1);
+        }
+
+        .navbar a.active {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .navbar a {
+                padding: 12px 15px;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Cart Icon */
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: white;
+            background: #333;
+            padding: 10px 15px;
+            border-radius: 30px;
+            z-index: 999;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            background: red;
+            border-radius: 50%;
+            padding: 3px 7px;
+            font-size: 14px;
+            color: white;
+            margin-left: 5px;
+        }
+
+        /* Cart Popup */
+        .cart-popup {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: white;
+            color: black;
+            padding: 20px;
+            width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 9999;
+        }
+
+        .cart-popup h3 {
+            margin-bottom: 15px;
+            color: #2980b9;
+        }
+
+        .cart-popup ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .cart-popup li {
+            padding: 5px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .cart-popup .total {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .close-btn {
+            margin-top: 10px;
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* Content Section */
+        .content {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 50px;
+            justify-content: center;
+        }
+
+        .section {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .add-to-cart-btn {
+            margin-top: 10px;
+            background-color: #27ae60;
+            border: none;
+            padding: 10px 15px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="main.html">Home</a>
+        <a href="vegtables.html">Vegetables</a>
+        <a href="fruits.html">Fruits</a>
+        <a href="canned.html" >Canned Food</a>
+        <a href="bread.html">Bread</a>
+        <a href="oil.html">Oil</a>
+        <a href="meat.html" class="active">Meat</a>
+        <a href="chicken.html">Chicken</a>
+        <a href="grain.html">Grain</a>
+        <a href="cleaning.html">Cleaning</a>
+        <a href="fishes.html">Fishes</a>
+        <a href="cheese.html">Cheese</a>
+        <a href="snacks.html">Snacks</a>
+    </div>
+
+    <div class="hero">
+        <h1>Explore Premium Beef, Lamb, and Goat Meat</h1>
+    </div>
+
+    <div class="content">
+        <!-- Beef Section -->
+        <div class="section">
+            <img src="ground-beef.jpg" alt="Ground Beef">
+            <h2>Ground Beef</h2>
+            <p>Ideal for burgers, meatballs, tacos, or more!</p>
+            <p class="price">$12.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Ground Beef', 12.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="beef-steak.jpg" alt="Beef Steaks">
+            <h2>Beef Steaks</h2>
+            <p>Ribeye, T-Bone, Sirloin, Filet Mignon, Porterhouse.</p>
+            <p class="price">$15.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Beef Steaks', 15.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="beef-roast.jpg" alt="Beef Roast">
+            <h2>Beef Roast</h2>
+            <p>Chuck Roast, Round Roast, Rump Roast.</p>
+            <p class="price">$14.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Beef Roast', 14.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="beef-short-ribss.jpeg" alt="Beef Short Ribs">
+            <h2>Beef Short Ribs</h2>
+            <p>Ideal for grilling or slow cooking.</p>
+            <p class="price">$18.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Beef Short Ribs', 18.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="beef-tenderloin.jpg" alt="Beef Tenderloin">
+            <h2>Beef Tenderloin</h2>
+            <p>Delicious for grilling or roasting, an elegant cut.</p>
+            <p class="price">$22.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Beef Tenderloin', 22.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="Hamberger.jpg" alt="Hamberger">
+            <h2>Hamberger</h2>
+            <p>Cubed beef perfect for grilling or skewers.</p>
+            <p class="price">$16.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Hamberger', 16.00)">Add to Cart</button>
+        </div>
+
+        <!-- Lamb Section -->
+        <div class="section">
+            <img src="lamb-chops.jpg" alt="Lamb Chops">
+            <h2>Lamb Chops</h2>
+            <p>Grilled or pan-seared for a tender, delicious meal.</p>
+            <p class="price">$20.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Lamb Chops', 20.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="rack-of-lamb.jpg" alt="Rack of Lamb">
+            <h2>Rack of Lamb</h2>
+            <p>A luxurious cut, perfect for special occasions.</p>
+            <p class="price">$25.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Rack of Lamb', 25.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="leg-of-lamb.jpg" alt="Leg of Lamb">
+            <h2>Leg of Lamb</h2>
+            <p>Best for roasting, tender and flavorful.</p>
+            <p class="price">$22.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Leg of Lamb', 22.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="shoulder-of-lamb.jpg" alt="Shoulder of Lamb">
+            <h2>Shoulder of Lamb</h2>
+            <p>Great for slow cooking, stews, and roasts.</p>
+            <p class="price">$18.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Shoulder of Lamb', 18.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="ground-lamb.jpg" alt="Ground Lamb">
+            <h2>Ground Lamb</h2>
+            <p>Perfect for kebabs, burgers, or stews.</p>
+            <p class="price">$15.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Ground Lamb', 15.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="lamb-stew.jpg" alt="Lamb Stew Meat">
+            <h2>Lamb Stew Meat</h2>
+            <p>Ideal for hearty stews or soups.</p>
+            <p class="price">$18.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Lamb Stew Meat', 18.00)">Add to Cart</button>
+        </div>
+
+        <!-- Goat Section -->
+        <div class="section">
+            <img src="goat-chops.jpg" alt="Goat Chops">
+            <h2>Goat Chops</h2>
+            <p>Grilled or pan-fried for a rich and flavorful dish.</p>
+            <p class="price">$20.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Goat Chops', 20.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="goat-shoulder.jpg" alt="Goat Shoulder">
+            <h2>Goat Shoulder</h2>
+            <p>Perfect for slow-cooked curries or roasts.</p>
+            <p class="price">$18.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Goat Shoulder', 18.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="goat-leg.jpg" alt="Goat Leg">
+            <h2>Goat Leg</h2>
+            <p>Ideal for roasting or grilling with your favorite spices.</p>
+            <p class="price">$22.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Goat Leg', 22.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="ground-goat.jpg" alt="Ground Goat">
+            <h2>Ground Goat</h2>
+            <p>Perfect for kebabs, tacos, and more.</p>
+            <p class="price">$15.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Ground Goat', 15.00)">Add to Cart</button>
+        </div>
+    </div>
+
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="toggleCartPopup()">Cart <span id="cart-count" class="cart-count">0</span></div>
+
+    <!-- Cart Popup -->
+    <div class="cart-popup" id="cart-popup">
+        <h3>Your Cart</h3>
+        <ul id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </ul>
+        <div class="total" id="cart-total">Total: $0.00</div>
+        <button class="close-btn" onclick="toggleCartPopup()">Close</button>
+        
+        <!-- Checkout Button -->
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+        document.getElementById('cart-count').textContent = cartCount;
+
+        function addToCart(item, price) {
+            const existingItem = cart.find(cartItem => cartItem.item === item);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ item, price, quantity: 1 });
+            }
+
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            updateCartPopup();
+        }
+
+        function removeFromCart(item) {
+            cart = cart.filter(cartItem => cartItem.item !== item);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartPopup();
+            document.getElementById('cart-count').textContent = cart.reduce((acc, cartItem) => acc + cartItem.quantity, 0);
+        }
+
+        function toggleCartPopup() {
+            const cartPopup = document.getElementById('cart-popup');
+            cartPopup.style.display = cartPopup.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function updateCartPopup() {
+            const cartItemsList = document.getElementById('cart-items');
+            cartItemsList.innerHTML = '';
+            let totalPrice = 0;
+
+            cart.forEach(cartItem => {
+                const li = document.createElement('li');
+                const itemTotal = cartItem.price * cartItem.quantity;
+                li.innerHTML = `${cartItem.item} - $${cartItem.price.toFixed(2)} * ${cartItem.quantity} = $${itemTotal.toFixed(2)} 
+                    <button class="remove-btn" onclick="removeFromCart('${cartItem.item}')">❌</button>`;
+                cartItemsList.appendChild(li);
+                totalPrice += itemTotal;
+            });
+
+            document.getElementById('cart-total').textContent = `Total: $${totalPrice.toFixed(2)}`;
+        }
+
+        // New checkout function
+        function checkout() {
+            // If cart is empty, you may want to show an alert or message.
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add some items before checking out.');
+                return;
+            }
+
+            // Redirect to invoice page (invoice.html)
+            window.location.href = 'invoice.html';
+        }
+    </script>
+
+
+</body>
+</html>

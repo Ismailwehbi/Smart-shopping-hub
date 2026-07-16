@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Snack</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('snacks-background.jpg') no-repeat center/cover fixed;
+      padding: 20px;
+      margin-left: 220px;
+    }
+
+    .builder-container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    .section label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .section input {
+      margin-right: 10px;
+      margin-bottom: 5px;
+    }
+
+    .total {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #e0ffe0;
+      border-radius: 8px;
+    }
+
+    .juice-note {
+      font-size: 14px;
+      color: gray;
+      margin-top: 5px;
+    }
+
+    #summary {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    #invoice {
+      display: none;
+      margin-top: 30px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #invoice ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    #invoice p,
+    #invoice li {
+      font-size: 18px;
+    }
+
+    .navbar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 220px;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+      box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+    }
+
+    .navbar a {
+      color: #fff;
+      text-align: center;
+      padding: 15px 20px;
+      text-decoration: none;
+      display: block;
+      font-size: 18px;
+      transition: background-color 0.3s, transform 0.2s;
+      border-radius: 5px;
+      margin: 5px 0;
+      width: 100%;
+    }
+
+    .navbar a:hover {
+      background-color: rgba(243, 156, 18, 0.8);
+      color: #333;
+      transform: scale(1.1);
+    }
+
+    .navbar a.active {
+      background-color: #2980b9;
+      color: white;
+    }
+
+    /* Cart section styles */
+    #cart {
+      display: none;
+      background-color: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      margin-top: 30px;
+    }
+    #cart ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    #cart li {
+      font-size: 18px;
+    }
+
+    .cart-button {
+      background-color: #2980b9;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto;
+      transition: background-color 0.3s;
+    }
+
+    .cart-button:hover {
+      background-color: #1c6ea4;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="navbar">
+    <a href="draft1.html">Home</a>
+    <a href="vegtables.html">Vegetables</a>
+    <a href="fruits.html">Fruits</a>
+    <a href="canned.html">Canned Food</a>
+    <a href="bread.html">Bread</a>
+    <a href="oil.html">Oil</a>
+    <a href="meat.html">Meat</a>
+    <a href="chicken.html">Chicken</a>
+    <a href="grain.html">Grain</a>
+    <a href="cleaning.html" >Cleaning</a> <!-- Updated link to cleaning -->
+    <a href="fishes.html">Fishes</a>
+    <a href="cheese.html">Cheese</a>
+    <a href="snacks.html" class="active">Snacks</a>
+  </div>
+
+  <div class="builder-container">
+    <h1>🍔 Build Your Meal + Juice 🧃</h1>
+
+    <!-- Name Input -->
+    <div class="section">
+      <label>Enter your name:</label>
+      <input type="text" id="customerName" placeholder="Your Name" style="padding: 5px 10px; width: 200px;">
+    </div>
+
+    <!-- Bread Section -->
+    <div class="section">
+      <label>Bread Type:</label>
+      <input type="radio" name="bread" value="1.00" checked> White 🍞 ($1.00)
+      <input type="radio" name="bread" value="1.50"> Brown 🥖 ($1.50)
+      <input type="radio" name="bread" value="2.00"> Multigrain 🌾 ($2.00)
+    </div>
+
+    <!-- Cheese Section -->
+    <div class="section">
+      <label>Choose Cheese:</label>
+      <input type="checkbox" class="ingredient" value="0.50"> Cheddar 🧀 ($0.50)
+      <input type="checkbox" class="ingredient" value="0.75"> Swiss 🧀 ($0.75)
+      <input type="checkbox" class="ingredient" value="1.00"> Mozzarella 🧀 ($1.00)
+    </div>
+
+    <!-- Meat Section -->
+    <div class="section">
+      <label>Meat Options:</label>
+      <input type="checkbox" class="ingredient" value="2.50"> Roast Beef 🥩 ($2.50)
+      <input type="checkbox" class="ingredient" value="2.00"> Pastrami 🍖 ($2.00)
+      <input type="checkbox" class="ingredient" value="2.25"> Bacon 🥓 ($2.25)
+      <input type="checkbox" class="ingredient" value="3.00"> Smoked Ham 🍖 ($3.00)
+      <input type="checkbox" class="ingredient" value="3.50"> Sausage 🌭 ($3.50)
+      <input type="checkbox" class="ingredient" value="3.75"> Salami 🍕 ($3.75)
+      <input type="checkbox" class="ingredient" value="2.80"> Lamb 🍗 ($2.80)
+      <input type="checkbox" class="ingredient" value="3.10"> Turkey 🦃 ($3.10)
+      <input type="checkbox" class="ingredient" value="3.20"> Prosciutto 🐖 ($3.20)
+      <input type="checkbox" class="ingredient" value="2.90"> Veal 🥩 ($2.90)
+    </div>
+
+    <!-- Chicken Section -->
+    <div class="section">
+      <label>Chicken Options:</label>
+      <input type="checkbox" class="ingredient" value="1.80"> Grilled Chicken 🍗 ($1.80)
+      <input type="checkbox" class="ingredient" value="2.00"> Crispy 🍗 ($2.00)
+      <input type="checkbox" class="ingredient" value="1.80"> Zinger 🌶️🍗 ($1.80)
+      <input type="checkbox" class="ingredient" value="2.40"> Fajita 🌮 ($2.40)
+      <input type="checkbox" class="ingredient" value="2.60"> Tawook 🍖 ($2.60)
+      <input type="checkbox" class="ingredient" value="2.90"> Escalope 🍽️ ($2.90)
+      <input type="checkbox" class="ingredient" value="2.50"> BBQ Chicken 🍗🔥 ($2.50)
+      <input type="checkbox" class="ingredient" value="2.70"> Lemon Herb 🍋🌿 ($2.70)
+      <input type="checkbox" class="ingredient" value="3.00"> Shawarma 🥙 ($3.00)
+      <input type="checkbox" class="ingredient" value="2.80"> Spicy Chicken 🌶️🍗 ($2.80)
+    </div>
+
+    <!-- Fish Section -->
+    <div class="section">
+      <label>Fish Options:</label>
+      <input type="checkbox" class="ingredient" value="2.20"> Tuna 🐟 ($2.20)
+      <input type="checkbox" class="ingredient" value="2.50"> Salmon 🐠 ($2.50)
+      <input type="checkbox" class="ingredient" value="2.00"> Cod 🐡 ($2.00)
+      <input type="checkbox" class="ingredient" value="2.80"> Trout 🐟 ($2.80)
+      <input type="checkbox" class="ingredient" value="3.00"> Sardines 🐟 ($3.00)
+      <input type="checkbox" class="ingredient" value="3.10"> Halibut 🐠 ($3.10)
+      <input type="checkbox" class="ingredient" value="2.40"> Sea Bass 🐡 ($2.40)
+      <input type="checkbox" class="ingredient" value="2.60"> Mackerel 🐟 ($2.60)
+      <input type="checkbox" class="ingredient" value="3.20"> Lobster 🦞 ($3.20)
+      <input type="checkbox" class="ingredient" value="3.50"> Shrimp 🍤 ($3.50)
+    </div>
+
+    <!-- Veggies -->
+    <div class="section">
+      <label>Veggies:</label>
+      <input type="checkbox" class="ingredient" value="0.30"> Lettuce 🥬 ($0.30)
+      <input type="checkbox" class="ingredient" value="0.20"> Tomato 🍅 ($0.20)
+      <input type="checkbox" class="ingredient" value="0.50"> Avocado 🥑 ($0.50)
+      <input type="checkbox" class="ingredient" value="0.40"> Onion 🧅 ($0.40)
+      <input type="checkbox" class="ingredient" value="0.30"> Pickles 🥒 ($0.30)
+      <input type="checkbox" class="ingredient" value="0.25"> Cucumber 🥒 ($0.25)
+      <input type="checkbox" class="ingredient" value="0.35"> Spinach 🍃 ($0.35)
+    </div>
+
+    <!-- Juice Section -->
+    <div class="section">
+      <label>Juice:</label>
+      <input type="checkbox" class="juice" value="2.50"> Orange 🍊 ($2.50)
+      <input type="checkbox" class="juice" value="2.00"> Apple 🍏 ($2.00)
+      <input type="checkbox" class="juice" value="2.25"> Mango 🥭 ($2.25)
+      <input type="checkbox" class="juice" value="2.75"> Pineapple 🍍 ($2.75)
+      <input type="checkbox" class="juice" value="2.50"> Grape 🍇 ($2.50)
+      <input type="checkbox" class="juice" value="3.00"> Watermelon 🍉 ($3.00)
+      <input type="checkbox" class="juice" value="2.80"> Carrot 🥕 ($2.80)
+      <input type="checkbox" class="juice" value="2.60"> Beetroot 🍠 ($2.60)
+    </div>
+
+
+
+    <div id="total" class="total">Total: $0.00</div>
+
+    <button class="cart-button" onclick="toggleCart()">🛒 View Cart</button>
+  </div>
+
+  <div id="cart">
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p id="cart-total"></p>
+  </div>
+
+  <script>
+    const breadRadios = document.querySelectorAll('input[name="bread"]');
+    const ingredients = document.querySelectorAll('.ingredient');
+    const juices = document.querySelectorAll('.juice');
+    const totalDisplay = document.getElementById('total');
+    const cartSection = document.getElementById('cart');
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+
+    let total = 0;
+    let cart = [];
+
+    function updateTotal() {
+      total = 0;
+      cart = [];
+
+      // Bread
+      const selectedBread = document.querySelector('input[name="bread"]:checked');
+      const breadLabel = selectedBread.parentNode.textContent.trim();
+      total += parseFloat(selectedBread.value);
+      cart.push(`Bread: ${breadLabel}`);
+
+      // Ingredients
+      document.querySelectorAll('.ingredient:checked').forEach(item => {
+        const label = item.parentNode.textContent.trim();
+        total += parseFloat(item.value);
+        cart.push(`Ingredient: ${label}`);
+      });
+
+      // Juices
+      document.querySelectorAll('.juice:checked').forEach(item => {
+        const label = item.parentNode.textContent.trim();
+        total += parseFloat(item.value);
+        cart.push(`Juice: ${label}`);
+      });
+
+      totalDisplay.textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    function toggleCart() {
+      updateTotal();
+      cartItems.innerHTML = '';
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        cartItems.appendChild(li);
+      });
+      cartTotal.textContent = `Cart Total: $${total.toFixed(2)}`;
+      cartSection.style.display = cartSection.style.display === 'none' || cartSection.style.display === '' ? 'block' : 'none';
+    }
+
+    breadRadios.forEach(radio => radio.addEventListener('change', updateTotal));
+    ingredients.forEach(item => item.addEventListener('change', updateTotal));
+    juices.forEach(item => item.addEventListener('change', updateTotal));
+
+    updateTotal(); // initial load
+  </script>
+</body>
+</html>

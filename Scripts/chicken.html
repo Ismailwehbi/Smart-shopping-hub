@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Selection | Premium Cuts & Specialties</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('chicken-background.avif') no-repeat center/cover fixed;
+            text-align: center;
+            padding: 20px;
+            margin-left: 220px;
+        }
+
+        .navbar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 180px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 10px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .navbar {
+            background-size: cover;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            width: 220px;
+            height: 100vh;
+            padding-top: 20px;
+            box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-align: center;
+            padding: 15px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.2s;
+            border-radius: 5px;
+            margin: 5px 0;
+            width: 100%;
+        }
+
+        .navbar a:hover {
+            background-color: rgba(243, 156, 18, 0.8);
+            color: #333;
+            transform: scale(1.1);
+        }
+
+        .navbar a.active {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .navbar a {
+                padding: 12px 15px;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Cart Icon */
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: white;
+            background: #333;
+            padding: 10px 15px;
+            border-radius: 30px;
+            z-index: 999;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            background: red;
+            border-radius: 50%;
+            padding: 3px 7px;
+            font-size: 14px;
+            color: white;
+            margin-left: 5px;
+        }
+
+        /* Cart Popup */
+        .cart-popup {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: white;
+            color: black;
+            padding: 20px;
+            width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 9999;
+        }
+
+        .cart-popup h3 {
+            margin-bottom: 15px;
+            color: #2980b9;
+        }
+
+        .cart-popup ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .cart-popup li {
+            padding: 5px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .cart-popup .total {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .close-btn {
+            margin-top: 10px;
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* Content Section */
+        .content {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 50px;
+            justify-content: center;
+        }
+
+        .section {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .add-to-cart-btn {
+            margin-top: 10px;
+            background-color: #27ae60;
+            border: none;
+            padding: 10px 15px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #2ecc71;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="navbar">
+        <a href="main.html">Home</a>
+        <a href="vegtables.html">Vegetables</a>
+        <a href="fruits.html">Fruits</a>
+        <a href="canned.html">Canned Food</a>
+        <a href="bread.html">Bread</a>
+        <a href="oil.html">Oil</a>
+        <a href="meat.html">Meat</a>
+        <a href="chicken.html" class="active">Chicken</a>
+        <a href="grain.html">Grain</a>
+        <a href="cleaning.html">Cleaning</a>
+        <a href="fishes.html">Fishes</a>
+        <a href="cheese.html">Cheese</a>
+        <a href="snacks.html">Snacks</a>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Explore Premium Chicken Cuts & Specialties</h1>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="content">
+
+        <!-- Classic Cuts -->
+        <div class="section">
+            <img src="whole-chicken.jpg" alt="Whole Chicken">
+            <h2>Whole Chicken</h2>
+            <p>Perfect for roasting, grilling, or slow cooking.</p>
+            <p class="price">$10.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Whole Chicken', 10.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-breastt.jpg" alt="Chicken Breast">
+            <h2>Chicken Breast</h2>
+            <p>Lean and tender, great for grilling or baking.</p>
+            <p class="price">$12.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Breast', 12.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-thighs.jpg" alt="Chicken Thighs">
+            <h2>Chicken Thighs</h2>
+            <p>Juicy and flavorful, ideal for roasting or stews.</p>
+            <p class="price">$11.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Thighs', 11.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-drumsticks.jpg" alt="Chicken Drumsticks">
+            <h2>Chicken Drumsticks</h2>
+            <p>Perfect for grilling, baking, or frying.</p>
+            <p class="price">$9.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Drumsticks', 9.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-wings.jpg" alt="Chicken Wings">
+            <h2>Chicken Wings</h2>
+            <p>Great for parties, crispy or saucy!</p>
+            <p class="price">$10.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Wings', 10.00)">Add to Cart</button>
+        </div>
+
+        <!-- Specialty Dishes -->
+        <div class="section">
+            <img src="chicken-fajita.jpg" alt="Chicken Fajita">
+            <h2>Chicken Fajita</h2>
+            <p>Pre-marinated strips with bell peppers and spices.</p>
+            <p class="price">$14.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Fajita', 14.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-tawook.jpg" alt="Shish Tawook">
+            <h2>Shish Tawook</h2>
+            <p>Middle Eastern marinated chicken cubes ready to grill.</p>
+            <p class="price">$14.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Shish Tawook', 14.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-tawook1.jpg" alt="Chicken Kebabs">
+            <h2>Chicken Kebabs</h2>
+            <p>Marinated chunks ready for grilling or skewering.</p>
+            <p class="price">$13.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Kebabs', 13.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-crispy.jpg" alt="Crispy Chicken">
+            <h2>Crispy Chicken</h2>
+            <p>Breaded and seasoned for deep frying or oven baking.</p>
+            <p class="price">$13.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Crispy Chicken', 13.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-escallop.jpg" alt="Chicken Escalope">
+            <h2>Chicken Escalope</h2>
+            <p>Thinly sliced, breaded and seasoned, ready to fry.</p>
+            <p class="price">$14.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Escalope', 14.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-shawarma.jpg" alt="Chicken Shawarma">
+            <h2>Chicken Shawarma</h2>
+            <p>Spiced slices, ready for wraps or platters.</p>
+            <p class="price">$13.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Shawarma', 13.00)">Add to Cart</button>
+        </div>
+
+        <div class="section">
+            <img src="chicken-fransysco.jpg" alt="Chicken Fransysco">
+            <h2>Chicken Fransysco</h2>
+            <p>Seasoned with a creamy mushroom or cheese mix, oven-ready.</p>
+            <p class="price">$15.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Fransysco', 15.00)">Add to Cart</button>
+        </div>
+		
+		<div class="section">
+            <img src="chicken-steak.jpg" alt="Chicken Steak">
+            <h2>Chicken Steak</h2>
+            <p>Grill-ready seasoned chicken fillets.</p>
+            <p class="price">$14.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Steak', 14.00)">Add to Cart</button>
+			
+        </div>
+        
+		<div class="section">
+            <img src="chicken-burger.jpg" alt="Chicken Kebabs">
+            <h2>Chicken Burger</h2>
+            <p>Chicken Burger ready for grilling or skewering.</p>
+            <p class="price">$13.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Burger', 13.00)">Add to Cart</button>
+			
+		</div>	
+			
+        <div class="section">
+            <img src="zinger-mild.jpg" alt="Zinger Mild">
+            <h2>Zinger</h2>
+            <p>Classic crispy chicken fillet with mild flavor.</p>
+            <p class="price">$15.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Zinger', 15.00)">Add to Cart</button>
+			
+        </div>
+
+        <div class="section">
+            <img src="zinger-spicy.jpg" alt="Zinger Spicy">
+            <h2>Zinger Spicy</h2>
+            <p>Spicy crispy chicken fillet for heat lovers.</p>
+            <p class="price">$15.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Zinger Spicy', 15.00)">Add to Cart</button>
+			
+        </div>
+
+        <div class="section">
+            <img src="chicken-liver.jpg" alt="Chicken Liver">
+            <h2>Chicken Liver</h2>
+            <p>Tender and rich, ideal for sautéing or grilling.</p>
+            <p class="price">$9.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Liver', 9.00)">Add to Cart</button>
+			
+        </div>
+		
+		<div class="section">
+		    <img src="cordon-bleu.jpg" alt="Cordon Bleu">
+		    <h2>Cordon Bleu</h2>
+		    <p>Delicious chicken breast stuffed with ham and cheese, breaded and ready to cook.</p>
+		    <p class="price">$12.50 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Cordon Bleu', 12.50)">Add to Cart</button>
+			
+		</div>
+
+		<div class="section">
+		    <img src="nuggets.jpg" alt="Chicken Nuggets">
+		    <h2>Chicken Nuggets</h2>
+		    <p>Classic crispy nuggets – a family favorite, perfect for quick meals.</p>
+		    <p class="price">$8.00 per 1kg</p>
+            <button class="add-to-cart-btn" onclick="addToCart('Chicken Nuggets', 8.00)">Add to Cart</button>
+			
+		</div>
+
+    </div>
+
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="toggleCartPopup()">Cart <span id="cart-count" class="cart-count">0</span></div>
+
+    <!-- Cart Popup -->
+    <div class="cart-popup" id="cart-popup">
+        <h3>Your Cart</h3>
+        <ul id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </ul>
+        <div class="total" id="cart-total">Total: $0.00</div>
+        <button class="close-btn" onclick="toggleCartPopup()">Close</button>
+        
+        <!-- Checkout Button -->
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart1')) || [];
+        let cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+        document.getElementById('cart-count').textContent = cartCount;
+
+        function addToCart(item, price) {
+            const existingItem = cart.find(cartItem => cartItem.item === item);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ item, price, quantity: 1 });
+            }
+
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            updateCartPopup();
+        }
+
+        function removeFromCart(item) {
+            cart = cart.filter(cartItem => cartItem.item !== item);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartPopup();
+            document.getElementById('cart-count').textContent = cart.reduce((acc, cartItem) => acc + cartItem.quantity, 0);
+        }
+
+        function toggleCartPopup() {
+            const cartPopup = document.getElementById('cart-popup');
+            cartPopup.style.display = cartPopup.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function updateCartPopup() {
+            const cartItemsList = document.getElementById('cart-items');
+            cartItemsList.innerHTML = '';
+            let totalPrice = 0;
+
+            cart.forEach(cartItem => {
+                const li = document.createElement('li');
+                const itemTotal = cartItem.price * cartItem.quantity;
+                li.innerHTML = `${cartItem.item} - $${cartItem.price.toFixed(2)} * ${cartItem.quantity} = $${itemTotal.toFixed(2)} 
+                    <button class="remove-btn" onclick="removeFromCart('${cartItem.item}')">❌</button>`;
+                cartItemsList.appendChild(li);
+                totalPrice += itemTotal;
+            });
+
+            document.getElementById('cart-total').textContent = `Total: $${totalPrice.toFixed(2)}`;
+        }
+
+        // New checkout function
+        function checkout() {
+            // If cart is empty, you may want to show an alert or message.
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add some items before checking out.');
+                return;
+            }
+
+            // Redirect to invoice page (invoice.html)
+            window.location.href = 'invoice.html';
+        }
+    </script>
+
+</body>
+</html>
